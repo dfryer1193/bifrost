@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bifrost demo</title>
+<link rel="stylesheet" href="bifrost.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="frame">
+<header class="tbar">
+  <details class="ham"><summary aria-label="files">☰</summary><nav class="drawer"><div class="tree"><strong>~/</strong>
+└── <a href="#">drawer</a></div></nav></details>
+  <a class="sess" href="#">[bifrost]</a><span class="sep">//</span>
+  <nav class="wins">
+    <a class="win cur" href="#" aria-current="page"><span class="wi">0</span><span class="wn">demo:classes</span></a><span class="sep">//</span>
+    <a class="win" href="#">1 other</a><span class="sep">//</span>
+  </nav>
+  <span class="grow"></span>
+  <span class="right"><span class="sep">//</span>2026.12.29<span class="sep">//</span>12:00 UTC<span class="sep">//</span>host<span class="sep">//</span></span>
+</header>
+
+<div class="panes">
+<aside class="pane side"><span class="label">tree</span>
+<div class="tree"><strong>~/</strong>
+<details class="fold" open><summary>├── <a href="#">posts/</a></summary>│   ├── <a class="sel" href="#">selected.md</a>
+<details class="more"><summary>│   └── <span class="ell">...</span></summary>│   └── <a href="#">hidden.md</a>
+</details></details>└── <a class="tag" href="#">tag</a></div>
+</aside>
+
+<main class="pane active"><span class="label">demo</span>
+<div class="content">
+<h1>Every class</h1>
+
+<h2>Buttons</h2>
+<div class="actions">
+  <button class="btn">Default</button>
+  <button class="btn primary">Primary</button>
+  <button class="btn danger">Danger</button>
+  <button class="btn" disabled>Disabled</button>
+  <a class="btn disabled" aria-disabled="true">Disabled link</a>
+</div>
+
+<h2>Form fields</h2>
+<div class="field"><label class="field-label" for="t">Text</label><input class="input" id="t" type="text" placeholder="channel name"><span class="help">Help text.</span></div>
+<div class="field err"><label class="field-label" for="e">With an error</label><input class="input" id="e" type="text" value="general" aria-invalid="true"><span class="error-text">That channel already exists.</span></div>
+<div class="field"><label class="field-label" for="n">Number</label><input class="input" id="n" type="number" value="24"></div>
+<div class="field"><label class="field-label" for="s">Select</label><select class="select" id="s"><option>minutes</option><option selected>hours</option><option>days</option></select></div>
+<div class="field"><label class="checkbox"><input type="checkbox" checked> Checked</label><label class="checkbox"><input type="checkbox"> Unchecked</label><label class="checkbox"><input type="checkbox" disabled> Disabled</label></div>
+<div class="field"><input class="input" type="text" value="disabled" disabled></div>
+
+<h2>Table</h2>
+<div class="table-wrap">
+<table class="table">
+  <thead><tr><th>Channel</th><th class="num">Players</th><th>Winner</th></tr></thead>
+  <tbody>
+    <tr><td>plain-row</td><td class="num">7</td><td><span class="badge ok">village</span></td></tr>
+    <tr class="clickable" tabindex="0"><td>clickable-row</td><td class="num">12</td><td><span class="badge err">wolves</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Tabs</h2>
+<div class="tabs" role="tablist">
+  <button class="tab cur" role="tab" aria-selected="true">state</button>
+  <button class="tab" role="tab" aria-selected="false">roles</button>
+  <button class="tab" role="tab" aria-selected="false">history</button>
+</div>
+
+<h2>Dialogs</h2>
+<div class="actions"><button class="btn" onclick="document.getElementById('dlg').showModal()">Open modal</button></div>
+<dialog class="dialog danger" id="dlg">
+  <span class="label">cancel game</span>
+  <p>Cancel with no winner?</p>
+  <form method="dialog" class="actions"><button class="btn">Keep</button><button class="btn danger">Cancel game</button></form>
+</dialog>
+<p>A dialog as a <code>div</code>, shown in place (its backdrop covers the page in real use):</p>
+<div class="dialog">
+  <span class="label">confirm</span>
+  <p>Advance to the next Phase now?</p>
+  <div class="actions"><button class="btn">No</button><button class="btn primary">Advance</button></div>
+</div>
+<div class="actions"><button class="btn" onclick="document.getElementById('bd').hidden = false">Open .backdrop</button></div>
+<div id="bd" hidden>
+  <div class="backdrop">
+    <div class="dialog" role="dialog" aria-modal="true">
+      <span class="label">backdrop</span>
+      <p>Inside a .backdrop.</p>
+      <div class="actions"><button class="btn" onclick="document.getElementById('bd').hidden = true">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<h2>Banners</h2>
+<div class="banner err" role="alert"><strong>error</strong>Could not deliver a DM.</div>
+<div class="banner warn"><strong>warning</strong>Signups are below the minimum.</div>
+<div class="banner ok"><strong>ok</strong>Game scheduled.</div>
+<div class="banner">A plain banner.</div>
+
+<h2>Loading</h2>
+<p class="loading" role="status">loading</p>
+
+<h2>Badges</h2>
+<p><span class="badge">default</span> <span class="badge ok">ok</span> <span class="badge warn">warn</span> <span class="badge err">err</span> <span class="badge info">info</span> <span class="badge dim">dim</span></p>
+
+<h2>Blog classes (blog.css)</h2>
+<div class="meta"><time>2026.12.29</time><strong class="draft">draft</strong> <ul class="tags"><li><a href="#">#tag</a></li></ul></div>
+<ul class="posts"><li><time>2026.12.29</time> <a class="title" href="#">A post</a><ul class="tags"><li><a href="#">#tag</a></li></ul><p>Its summary.</p></li></ul>
+<ul class="taglist"><li><a href="#">#tag</a> (1)</li></ul>
+<div class="body">
+  <h2 id="h">Subheading<a class="self-link" href="#h">#</a></h2>
+  <h3>Smaller</h3>
+  <p>Text with <code>code</code>.</p>
+  <pre><code>pre</code></pre>
+  <blockquote>quote</blockquote>
+  <table><tr><th>a</th><td>b</td></tr></table>
+</div>
+</div>
+</main>
+</div>
+
+<footer class="info"><span>info line, <a href="#">link</a></span><span>right side</span></footer>
+</div>
+</body>
+</html>
