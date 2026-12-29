@@ -1,0 +1,30 @@
+{
+  "name": "bifrost",
+  "version": "0.1.0",
+  "description": "Shared tmux-style stylesheet: palette, JetBrains Mono, frame, panes and admin components in plain CSS.",
+  "private": true,
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dfryer1193/bifrost.git"
+  },
+  "style": "bifrost.css",
+  "exports": {
+    ".": "./bifrost.css",
+    "./bifrost.css": "./bifrost.css",
+    "./blog.css": "./blog.css",
+    "./fonts/*": "./fonts/*",
+    "./licenses/*": "./licenses/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bifrost.css",
+    "blog.css",
+    "demo.html",
+    "fonts",
+    "licenses"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}
