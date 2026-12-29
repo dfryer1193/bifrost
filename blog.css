@@ -1,0 +1,73 @@
+/* bifrost/blog.css: goblog's blog-only rules (the file tree, post lists and
+   markdown bodies). Load it after bifrost.css. Admin apps don't need it. */
+
+/* line-height: normal is the font's own ascent + descent, the height its
+   box-drawing glyphs are drawn to, so │ ├ └ join from line to line. */
+.tree { white-space: pre; line-height: normal; }
+.tree a.sel { background: var(--bar-bg); }
+.tree a.tag { color: var(--dim); }
+/* Folders fold, and a long folder's "..." opens to the rest: <details>, so they
+   work without JavaScript (tree.js only remembers folds across pages). The name
+   still links; the [-]/[+] after it toggles. */
+.tree summary { display: block; list-style: none; cursor: pointer; }
+.tree summary::-webkit-details-marker { display: none; }
+.tree .fold > summary::after { content: " [-]"; color: var(--dim); }
+.tree .fold:not([open]) > summary::after { content: " [+]"; }
+.tree .fold > summary:hover::after { color: var(--fg); }
+.tree .more .ell { color: var(--dim); }
+.tree .more > summary:hover .ell { color: var(--fg); }
+.tree .more[open] > summary { display: none; }
+
+.meta { color: var(--dim); margin: 0 0 1.5em; }
+.meta time { color: var(--yellow); margin-right: 1ch; }
+.draft { color: var(--red); }
+ul.tags { display: inline; list-style: none; margin: 0; padding: 0; }
+ul.tags li { display: inline; margin-right: 1ch; }
+.posts, .taglist { list-style: none; margin: 0; padding: 0; }
+.posts > li, .taglist > li {
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  column-gap: 2ch;
+  padding: .3em 0;
+  border-bottom: 1px solid #2e2e2e;
+}
+.posts time { color: var(--yellow); }
+.posts .title { font-weight: 700; }
+.posts p { grid-column: 2; margin: 0; color: #aaaaaa; }
+.posts ul.tags { grid-column: 2; }
+.posts ul.tags a { color: var(--dim); }
+/* Markdown bodies. */
+.body h2, .body h3 { font-size: 1em; margin: 1.8em 0 .6em; }
+.body h2 { color: var(--green); border-bottom: 1px solid var(--rule); }
+.body h3 { color: var(--yellow); }
+/* A Subheading's self-link, the "#" after it: shown while the Subheading is
+   hovered or the link has focus, and always (dimmed) where nothing can hover. */
+.body .self-link { margin-left: 1ch; color: var(--dim); opacity: 0; }
+.body :hover > .self-link, .body .self-link:focus-visible { opacity: 1; }
+.body .self-link:hover { color: var(--fg); text-decoration: none; }
+@media (hover: none) { .body .self-link { opacity: .6; } }
+.body p { margin: 0 0 1em; }
+.body img { max-width: 100%; }
+.body pre { background: var(--code-bg); padding: .8em 1em; overflow-x: auto; margin: 0 0 1em; }
+.body code { font-family: var(--font); font-size: .95em; }
+.body :not(pre) > code { color: var(--bright-yellow); }
+.body ul, .body ol { padding-left: 2ch; }
+.body blockquote { margin: 0 0 1em; padding-left: 2ch; border-left: 1px solid var(--dim); color: #aaaaaa; }
+.body table { border-collapse: collapse; margin: 0 0 1em; }
+.body th, .body td { border: 1px solid var(--pane-border); padding: .2em 1ch; }
+
+@media (max-width: 760px) {
+  /* A Subheading Link lands below the status bar, not under it. */
+  .body [id] { scroll-margin-top: calc(var(--bar-h) + .5em); }
+
+  /* The post list stacks: date, then title, tags and excerpt. */
+  .posts > li { grid-template-columns: minmax(0, 1fr); }
+  .posts p, .posts ul.tags { grid-column: 1; }
+
+  /* The drawer's tree is bigger to tap: scaled up, not spaced out, so its
+     lines still join. Each link's tap area also reaches a little past its
+     name. */
+  .ham .drawer { font-size: 19px; }
+  .ham .tree a { position: relative; }
+  .ham .tree a::after { content: ""; position: absolute; inset: 0 -1ch; }
+}
