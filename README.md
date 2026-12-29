@@ -10,7 +10,7 @@ From a version tag on GitHub; there is no registry. The repository is private,
 so the machine needs git access to it.
 
 ```sh
-npm install github:dfryer1193/bifrost#v0.1.0
+npm install github:dfryer1193/bifrost#v0.1.1
 ```
 
 ## Use
