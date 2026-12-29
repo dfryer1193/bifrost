@@ -262,3 +262,176 @@ a:hover { text-decoration: underline; }
   .info:has(> span:last-child:not(:empty)) > span:first-child { display: none; }
 }
 
+
+/* ------------------------------------------------------------------------
+   Admin components. Same language: monospace, ch and em, palette
+   variables, 1px borders, square corners.
+   ------------------------------------------------------------------------ */
+
+/* Buttons. */
+.btn {
+  display: inline-block;
+  font: inherit;
+  line-height: 1.6;
+  padding: .1em 2ch;
+  color: var(--fg);
+  background: var(--bar-bg);
+  border: 1px solid var(--colour008);
+  border-radius: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--pane-border); border-color: var(--colour245); text-decoration: none; }
+.btn.primary { color: var(--bg); background: var(--green); border-color: var(--green); font-weight: 700; }
+.btn.primary:hover { background: var(--bright-green); border-color: var(--bright-green); }
+.btn.danger { color: var(--red); background: var(--bg); border-color: var(--red); }
+.btn.danger:hover { color: var(--bg); background: var(--red); }
+/* Last, so it wins over the variants and their hovers. */
+.btn:disabled, .btn.disabled, .btn[aria-disabled="true"] {
+  color: var(--dim);
+  background: var(--bg);
+  border-color: var(--rule);
+  cursor: not-allowed;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 1ch; margin: 1em 0; }
+
+/* Form fields: a label, a control, then help or error text. */
+.field { margin: 0 0 1em; }
+.field-label { display: block; font-weight: 700; }
+.input, .select {
+  font: inherit;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--code-bg);
+  border: 1px solid var(--pane-border);
+  border-radius: 0;
+  padding: .1em 1ch;
+  width: 100%;
+  max-width: 40ch;
+}
+.input[type="number"] { max-width: 12ch; text-align: right; }
+.select { cursor: pointer; }
+.input::placeholder { color: var(--dim); }
+.input:disabled, .select:disabled { color: var(--dim); border-color: var(--rule); cursor: not-allowed; }
+.btn:focus-visible, .input:focus-visible, .select:focus-visible, .checkbox input:focus-visible,
+.tab:focus-visible, .table tr.clickable:focus-visible {
+  outline: 1px solid var(--yellow);
+  outline-offset: 1px;
+}
+/* A checkbox drawn as [ ] and [x]. */
+.checkbox { display: flex; align-items: baseline; gap: 1ch; cursor: pointer; }
+.checkbox input {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  margin: 0;
+  width: 3ch;
+  flex: none;
+  cursor: inherit;
+}
+.checkbox input::before { content: "[ ]"; white-space: pre; }
+.checkbox input:checked::before { content: "[x]"; color: var(--green); }
+.checkbox:has(input:disabled) { color: var(--dim); cursor: not-allowed; }
+.checkbox input:disabled::before { color: var(--dim); }
+.help, .field > .error-text { display: block; margin: .2em 0 0; font-size: .85em; }
+.help { color: var(--dim); }
+.field.err .input, .field.err .select, .input[aria-invalid="true"], .select[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+/* Tables. Wrap a wide one in .table-wrap so it scrolls, not the page. */
+.table-wrap { overflow-x: auto; margin: 0 0 1em; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: .25em 1ch; text-align: left; border-bottom: 1px solid var(--rule); }
+.table th { color: var(--green); border-bottom-color: var(--pane-border); white-space: nowrap; }
+.table tbody tr:hover { background: var(--code-bg); }
+.table tbody tr.clickable { cursor: pointer; }
+.table tbody tr.clickable:hover { background: var(--bar-bg); }
+.table th.num, .table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Tabs, numbered and named like the status bar's windows. */
+.tabs {
+  display: flex;
+  gap: 1ch;
+  margin: 0 0 1em;
+  border-bottom: 1px solid var(--pane-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab {
+  flex: none;
+  font: inherit;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: .1em 1ch;
+  cursor: pointer;
+}
+.tab:hover { background: var(--bar-bg); text-decoration: none; }
+.tab.cur, .tab[aria-selected="true"], .tab[aria-current="page"] { color: var(--bg); background: var(--fg); }
+
+/* Dialogs: a pane over a backdrop. Use <dialog class="dialog"> with
+   showModal(), or put <div class="dialog"> inside <div class="backdrop">. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / .65);
+}
+.dialog {
+  width: min(60ch, calc(100vw - 2ch));
+  max-height: calc(100vh - 2em);
+  max-height: calc(100dvh - 2em);
+  overflow: auto;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--green);
+  border-radius: 0;
+  padding: 1.6em 2ch 1em;
+}
+/* Not for a <dialog>, which the browser positions itself. */
+div.dialog { position: relative; }
+.dialog::backdrop { background: rgb(0 0 0 / .65); }
+.dialog > .label { position: absolute; top: .1em; left: 1ch; padding: 0 1ch; font-size: .85em; color: var(--green); }
+.dialog.danger { border-color: var(--red); }
+.dialog.danger > .label { color: var(--red); }
+.dialog > .actions { justify-content: flex-end; margin-bottom: 0; }
+
+/* Banners. */
+.banner {
+  margin: 0 0 1em;
+  padding: .3em 1ch;
+  border: 1px solid var(--pane-border);
+  border-left-width: 1ch;
+}
+.banner.err { border-color: var(--red); }
+.banner.warn { border-color: var(--yellow); }
+.banner.ok { border-color: var(--green); }
+.banner > strong:first-child { margin-right: 1ch; }
+.banner.err > strong:first-child { color: var(--red); }
+.banner.warn > strong:first-child { color: var(--yellow); }
+.banner.ok > strong:first-child { color: var(--green); }
+
+/* Loading: a | / - \ spinner before the text. */
+.loading { color: var(--dim); }
+.loading::before { content: "|"; display: inline-block; width: 2ch; color: var(--green); animation: spin .6s infinite; }
+@keyframes spin {
+  0% { content: "|"; }
+  25% { content: "/"; }
+  50% { content: "-"; }
+  75% { content: "\\"; }
+}
+@media (prefers-reduced-motion: reduce) { .loading::before { content: "…"; animation: none; } }
+
+/* Badges, bracketed like the status bar's [session]. */
+.badge { display: inline-block; white-space: nowrap; font-size: .85em; font-weight: 700; color: var(--fg); }
+.badge::before { content: "["; }
+.badge::after { content: "]"; }
+.badge.ok { color: var(--green); }
+.badge.warn { color: var(--yellow); }
+.badge.err { color: var(--red); }
+.badge.info { color: var(--blue); }
+.badge.dim { color: var(--dim); }
